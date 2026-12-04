@@ -33,6 +33,7 @@ final class OD_Chotto_Benri_Plugin {
 		$features = array(
 			new OD_Chotto_Benri_Conditional_Modified_Date_Feature(),
 			new OD_Chotto_Benri_Inline_Attributes_Feature(),
+			new OD_Chotto_Benri_Responsive_Break_Feature(),
 			$hand_drawn_border,
 		);
 

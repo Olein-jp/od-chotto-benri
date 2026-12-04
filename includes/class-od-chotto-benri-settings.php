@@ -29,6 +29,23 @@ final class OD_Chotto_Benri_Settings {
 	const PAGE_SLUG = 'od-chotto-benri';
 
 	/**
+	 * 画面幅ごとの改行設定のキー。
+	 *
+	 * @var string
+	 */
+	const BREAKPOINTS_KEY = 'responsive_break_widths';
+
+	/**
+	 * コアのレスポンシブブロックスタイルと同じ上限幅。
+	 *
+	 * @var array<string, int>
+	 */
+	const DEFAULT_BREAKPOINTS = array(
+		'mobile' => 480,
+		'tablet' => 782,
+	);
+
+	/**
 	 * Feature registry.
 	 *
 	 * @var OD_Chotto_Benri_Feature_Registry
@@ -108,13 +125,55 @@ final class OD_Chotto_Benri_Settings {
 				)
 			);
 		}
+
+		add_settings_field(
+			'od_chotto_benri_responsive_break_widths',
+			__( 'Responsive line break widths', 'od-chotto-benri' ),
+			array( $this, 'render_breakpoints_field' ),
+			self::PAGE_SLUG,
+			'od_chotto_benri_features'
+		);
+	}
+
+	/**
+	 * 保存された上限幅を取得する。
+	 *
+	 * @return array<string, int>
+	 */
+	public static function get_breakpoints() {
+		$settings = get_option( self::OPTION_NAME, array() );
+		return self::parse_breakpoints( $settings[ self::BREAKPOINTS_KEY ] ?? null ) ?? self::DEFAULT_BREAKPOINTS;
+	}
+
+	/**
+	 * スマートフォンとタブレットの上限幅を検証する。
+	 *
+	 * @param mixed $widths 上限幅の設定値.
+	 * @return array<string, int>|null
+	 */
+	private static function parse_breakpoints( $widths ) {
+		if ( ! is_array( $widths ) ) {
+			return null;
+		}
+
+		$limits = array( 'options' => array( 'min_range' => 1 ) );
+		$mobile = filter_var( $widths['mobile'] ?? '', FILTER_VALIDATE_INT, $limits );
+		$tablet = filter_var( $widths['tablet'] ?? '', FILTER_VALIDATE_INT, $limits );
+		if ( false === $mobile || false === $tablet || $mobile >= $tablet ) {
+			return null;
+		}
+
+		return array(
+			'mobile' => $mobile,
+			'tablet' => $tablet,
+		);
 	}
 
 	/**
 	 * Sanitize feature settings.
 	 *
 	 * @param mixed $input Submitted settings.
-	 * @return array<string, bool>
+	 * @return array<string, bool|array<string, int>>
 	 */
 	public function sanitize( $input ) {
 		$input  = is_array( $input ) ? $input : array();
@@ -122,6 +181,23 @@ final class OD_Chotto_Benri_Settings {
 
 		foreach ( $this->registry->all() as $key => $feature ) {
 			$output[ $key ] = isset( $input[ $key ] ) && '1' === (string) $input[ $key ];
+		}
+
+		$widths = $input[ self::BREAKPOINTS_KEY ] ?? null;
+		if ( is_array( $widths ) && '1' === ( $widths['reset'] ?? '' ) ) {
+			$output[ self::BREAKPOINTS_KEY ] = self::DEFAULT_BREAKPOINTS;
+		} elseif ( array_key_exists( self::BREAKPOINTS_KEY, $input ) ) {
+			$breakpoints = self::parse_breakpoints( $widths );
+			if ( null === $breakpoints ) {
+				add_settings_error(
+					self::OPTION_NAME,
+					'invalid_responsive_break_widths',
+					__( 'Enter positive whole numbers for both widths, with the mobile width smaller than the tablet width.', 'od-chotto-benri' )
+				);
+			}
+			$output[ self::BREAKPOINTS_KEY ] = $breakpoints ?? self::get_breakpoints();
+		} else {
+			$output[ self::BREAKPOINTS_KEY ] = self::get_breakpoints();
 		}
 
 		return $output;
@@ -169,6 +245,38 @@ final class OD_Chotto_Benri_Settings {
 			/>
 			<?php echo esc_html( $args['description'] ); ?>
 		</label>
+		<?php
+	}
+
+	/**
+	 * サイト全体の改行の上限幅を入力する欄を表示する。
+	 *
+	 * @return void
+	 */
+	public function render_breakpoints_field() {
+		$breakpoints = self::get_breakpoints();
+		$labels      = array(
+			'mobile' => __( 'Maximum mobile width (px)', 'od-chotto-benri' ),
+			'tablet' => __( 'Maximum tablet width (px)', 'od-chotto-benri' ),
+		);
+		$name        = self::OPTION_NAME . '[' . self::BREAKPOINTS_KEY . ']';
+		?>
+		<?php foreach ( $labels as $viewport => $label ) : ?>
+			<p>
+				<label>
+					<?php echo esc_html( $label ); ?>
+					<input type="text" inputmode="numeric" class="small-text"
+						name="<?php echo esc_attr( $name . '[' . $viewport . ']' ); ?>"
+						value="<?php echo esc_attr( $breakpoints[ $viewport ] ); ?>">
+				</label>
+			</p>
+		<?php endforeach; ?>
+		<p>
+			<label>
+				<input type="checkbox" name="<?php echo esc_attr( $name . '[reset]' ); ?>" value="1">
+				<?php esc_html_e( 'Restore default widths (480 px and 782 px) on save', 'od-chotto-benri' ); ?>
+			</label>
+		</p>
 		<?php
 	}
 

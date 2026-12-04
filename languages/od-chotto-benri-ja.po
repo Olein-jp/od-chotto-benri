@@ -99,7 +99,7 @@ msgstr "解除"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/edit.js
+#: src/edit.js src/responsive-break/index.js
 msgid "Apply"
 msgstr "適用"
 
@@ -216,3 +216,51 @@ msgstr "標準の色"
 
 msgid "Colors"
 msgstr "色"
+
+#: includes/class-od-chotto-benri-settings.php
+msgid "Responsive line break widths"
+msgstr "画面幅ごとの改行の上限幅"
+
+#: includes/class-od-chotto-benri-settings.php
+msgid "Enter positive whole numbers for both widths, with the mobile width smaller than the tablet width."
+msgstr "両方の上限幅を正の整数で入力し、スマホの上限幅をタブレットより小さくしてください。"
+
+#: includes/class-od-chotto-benri-settings.php
+msgid "Maximum mobile width (px)"
+msgstr "スマホの上限幅（px）"
+
+#: includes/class-od-chotto-benri-settings.php
+msgid "Maximum tablet width (px)"
+msgstr "タブレットの上限幅（px）"
+
+#: includes/class-od-chotto-benri-settings.php
+msgid "Restore default widths (480 px and 782 px) on save"
+msgstr "保存時に標準値（480px と 782px）に戻す"
+
+#: includes/features/responsive-break/class-od-chotto-benri-responsive-break-feature.php
+msgid "Responsive line breaks"
+msgstr "画面幅ごとの改行"
+
+#: includes/features/responsive-break/class-od-chotto-benri-responsive-break-feature.php
+msgid "Insert line breaks in paragraphs and headings for selected screen widths."
+msgstr "段落や見出しで、指定した画面幅のときに改行を入れます。"
+
+#: src/responsive-break/index.js
+msgid "Responsive line break"
+msgstr "画面幅ごとの改行"
+
+#: src/responsive-break/index.js
+msgid "Break on mobile"
+msgstr "スマホで改行する"
+
+#: src/responsive-break/index.js
+msgid "Break on tablet"
+msgstr "タブレットで改行する"
+
+#: src/responsive-break/index.js
+msgid "Break on desktop"
+msgstr "デスクトップで改行する"
+
+#: src/responsive-break/index.js
+msgid "Remove line break"
+msgstr "改行を削除"

@@ -56,6 +56,15 @@ WordPressのFormat APIでは、下線などのコアフォーマットと区別�
 <span class="od-inline-attributes heading-number" aria-hidden="true">01</span>
 ```
 
+### 画面幅ごとの改行
+
+段落や見出しの途中にカーソルを置き、ブロックツールバーの「画面幅ごとの改行」から、
+強制改行を入れる画面幅を選べます。挿入済みの改行は、本文中のマーカーから変更・削除できます。
+
+標準では、ビューポート幅が 480px 以下ならスマホ、480px 超〜782px 以下ならタブレット、
+782px 超ならデスクトップとして扱います。「設定 → OD ちょっと便利」で両方の上限幅を変更でき、
+保存済みの改行にも反映されます。機能をオフにするかプラグインを停止すると、通常の折り返しに戻ります。
+
 ## ソースコードの構成
 
 ```text
@@ -65,7 +74,7 @@ includes/class-od-chotto-benri-feature-registry.php 機能の一覧管理と起�
 includes/class-od-chotto-benri-settings.php         共通の設定画面と有効・無効判定
 includes/features/<feature>/               機能ごとの PHP 実装
 assets/js/<feature>.js                     機能ごとのエディター用スクリプト
-src/                                      RichTextインライン属性のソースコード
+src/                                      ブロックエディター用のソースコード
 build/                                    wp-scriptsで生成したエディター用ファイル
 languages/                                 PHP・JavaScript用の翻訳ファイル
 ```
@@ -95,11 +104,15 @@ msgfmt --check languages/od-chotto-benri-ja.po \
 プラグインの設定値は WordPress の Options API を使い、`wp_options` テーブルの
 `od_chotto_benri_settings` オプションにまとめて保存します。独自のデータベーステーブルは作成しません。
 
-オプションの値は、機能を識別するキーとオン・オフの状態を持つ連想配列とします。
+オプションの値は、機能ごとのオン・オフと画面幅ごとの改行設定を持つ連想配列です。
 
 ```php
 array(
-	'feature_name' => true,
+	'responsive_break'        => true,
+	'responsive_break_widths' => array(
+		'mobile' => 480,
+		'tablet' => 782,
+	),
 )
 ```
 

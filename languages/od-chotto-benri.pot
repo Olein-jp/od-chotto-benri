@@ -94,7 +94,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/edit.js
+#: src/edit.js src/responsive-break/index.js
 msgid "Apply"
 msgstr ""
 
@@ -210,4 +210,52 @@ msgid "Default colors"
 msgstr ""
 
 msgid "Colors"
+msgstr ""
+
+#: includes/class-od-chotto-benri-settings.php
+msgid "Responsive line break widths"
+msgstr ""
+
+#: includes/class-od-chotto-benri-settings.php
+msgid "Enter positive whole numbers for both widths, with the mobile width smaller than the tablet width."
+msgstr ""
+
+#: includes/class-od-chotto-benri-settings.php
+msgid "Maximum mobile width (px)"
+msgstr ""
+
+#: includes/class-od-chotto-benri-settings.php
+msgid "Maximum tablet width (px)"
+msgstr ""
+
+#: includes/class-od-chotto-benri-settings.php
+msgid "Restore default widths (480 px and 782 px) on save"
+msgstr ""
+
+#: includes/features/responsive-break/class-od-chotto-benri-responsive-break-feature.php
+msgid "Responsive line breaks"
+msgstr ""
+
+#: includes/features/responsive-break/class-od-chotto-benri-responsive-break-feature.php
+msgid "Insert line breaks in paragraphs and headings for selected screen widths."
+msgstr ""
+
+#: src/responsive-break/index.js
+msgid "Responsive line break"
+msgstr ""
+
+#: src/responsive-break/index.js
+msgid "Break on mobile"
+msgstr ""
+
+#: src/responsive-break/index.js
+msgid "Break on tablet"
+msgstr ""
+
+#: src/responsive-break/index.js
+msgid "Break on desktop"
+msgstr ""
+
+#: src/responsive-break/index.js
+msgid "Remove line break"
 msgstr ""
